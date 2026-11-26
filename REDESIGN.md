@@ -24,7 +24,7 @@ The canvas uses no libraries or external assets, renders at up to 30 fps, caps p
 
 ## Contact
 
-The large closing invitation and visible email address open a native message to `sales@mitkox.com`. Copying the address supports browser-email users and reports denied clipboard access clearly. No form backend, fake submission state, or placeholder booking link was added. No email was sent during testing.
+The closing invitation and email address opened a native message to the site's contact mailbox. Copying the address supported browser-email users and reported denied clipboard access clearly. No form backend, fake submission state, or placeholder booking link was added. No email was sent during testing.
 
 ## Git and hosting
 

@@ -1,1 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#080c14"/><text x="68" y="92" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="42" letter-spacing="-2" fill="#f0f3f8">mitko<tspan fill="#8babff">x</tspan></text><g font-family="Arial,Helvetica,sans-serif" font-weight="400" font-size="100" letter-spacing="-5"><text x="64" y="276" fill="#f0f3f8">Emerging AI.</text><text x="64" y="390" fill="#8babff">Into production.</text></g><text x="70" y="490" font-family="Arial,Helvetica,sans-serif" font-size="25" fill="#aeb9ca">Enterprise. Industry. Defense.</text><path d="M70 545h1060" stroke="#273142"/><text x="70" y="587" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#9ca8bb">AI depth. Systems depth. Delivered together.</text><text x="1000" y="587" font-family="Arial,Helvetica,sans-serif" font-size="18" fill="#9ca8bb">mitkox.com</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <style>
+    @font-face { font-family: 'Barlow Condensed'; src: url('../css/barlow-condensed-latin.woff2') format('woff2'); font-weight: 600; }
+  </style>
+  <defs>
+    <linearGradient id="screen" x2="1" y2="0">
+      <stop stop-color="#111719" stop-opacity=".96"/>
+      <stop offset=".56" stop-color="#111719" stop-opacity=".77"/>
+      <stop offset="1" stop-color="#111719" stop-opacity=".3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#171f22"/>
+  <image href="operations-floor.webp" width="1200" height="630" preserveAspectRatio="xMaxYMid slice"/>
+  <rect width="1200" height="630" fill="url(#screen)"/>
+  <path d="M74 132h1052M74 524h1052" stroke="#f7f3e9" stroke-opacity=".35"/>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#f7f3e9">
+    <text x="74" y="96" font-weight="700" font-size="41" letter-spacing="-2">mitkox</text>
+    <text x="74" y="226" font-size="21">Enterprise, industry, and defense</text>
+    <g font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="600" font-size="120" letter-spacing="-2">
+      <text x="69" y="348">Autonomous AI</text>
+      <text x="69" y="450">built for production</text>
+    </g>
+    <text x="74" y="574" font-size="21">mitkox.com</text>
+  </g>
+</svg>

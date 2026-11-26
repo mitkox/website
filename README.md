@@ -1,6 +1,6 @@
 # Mitko X
 
-Emerging AI into production for enterprise, industry, and defense.
+Production agentic systems for enterprise, industry, and defense.
 
 ## GitHub → Cloudflare
 
@@ -22,15 +22,16 @@ Open [localhost:8765](http://localhost:8765).
 
 - **Positioning and copy:** `index.html`. All three sector descriptions exist in the HTML for indexing and no-JavaScript access.
 - **Palette and layout:** the CSS variables and responsive rules in `css/styles.css`.
-- **Motion:** a dependency-free canvas particle field, restrained text entrances, and an animated production path in `js/main.js` and the CSS.
+- **Typography:** self-hosted Barlow Condensed and Instrument Sans in `css/`, with their SIL Open Font Licenses.
+- **Homepage photography:** illustrative hero and sector WebP assets in `img/`.
 - **Brand assets:** editable SVG sources in `img/`, with matching favicon/share PNGs.
-- **Contact:** native links to `sales@mitkox.com`, plus an optional clipboard action. No form backend or calendar service is configured.
+- **Contact:** email and copy actions resolve the masked contact address after activation. No form backend or calendar service is configured.
 - **Headers:** `_headers` supplies Cloudflare Pages response headers. Existing legacy Worker configuration is retained.
 
 ## Accessibility and performance
 
-The sector selector supports arrow keys, Home, End, and ordinary tab navigation. Content is available without JavaScript. Native email links do not rely on JavaScript.
+The sector selector supports arrow keys, Home, End, and ordinary tab navigation. Content and manual email instructions are available without JavaScript.
 
-Motion respects the OS preference and an explicit pause button. The canvas renders at up to 30 fps, caps device pixel ratio, and stops its loop when the hero is outside the viewport or the tab is hidden. Reduced motion uses a static scene; a static SVG provides a no-canvas fallback. The frontend makes no external font, library, or tracking requests.
+The homepage entrance, scroll-linked hero movement, and sector transitions respect reduced motion. The frontend makes no external font, library, or tracking requests.
 
 See `REDESIGN.md` for the current design rationale and verification results.
