@@ -7,25 +7,37 @@
   const tabs = [...document.querySelectorAll('[data-domain]')];
   if (tabs.length) {
     const tablist = document.querySelector('.domain-tabs');
+    const panels = document.querySelector('.domain-panels');
+    let activeTab;
+
     const activate = (tab, moveFocus = false) => {
-      tablist.style.setProperty('--active-tab', tabs.indexOf(tab));
-      tabs.forEach(item => {
-        const selected = item === tab;
-        item.setAttribute('aria-selected', String(selected));
-        item.tabIndex = selected ? 0 : -1;
-        const panel = document.getElementById(item.getAttribute('aria-controls'));
-        panel.hidden = !selected;
-        panel.setAttribute('role', 'tabpanel');
-        panel.setAttribute('aria-labelledby', item.id);
-        panel.tabIndex = 0;
-        panel.classList.toggle('is-entering', selected);
-      });
+      if (tab !== activeTab) {
+        activeTab = tab;
+        tablist.style.setProperty('--active-tab', tabs.indexOf(tab));
+        tabs.forEach(item => {
+          const selected = item === tab;
+          item.setAttribute('aria-selected', String(selected));
+          item.tabIndex = selected ? 0 : -1;
+          const panel = document.getElementById(item.getAttribute('aria-controls'));
+          panel.hidden = !selected;
+          panel.setAttribute('role', 'tabpanel');
+          panel.setAttribute('aria-labelledby', item.id);
+          panel.tabIndex = 0;
+          panel.classList.toggle('is-entering', selected);
+        });
+      }
       if (moveFocus) tab.focus();
     };
     tablist.hidden = false;
-    document.querySelector('.domain-panels').classList.add('enhanced');
+    panels.classList.add('enhanced');
     activate(tabs[0]);
     tabs.forEach((tab, index) => {
+      tab.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse') return;
+        const focused = document.activeElement;
+        if (focused?.matches(':focus-visible') && (tablist.contains(focused) || panels.contains(focused))) return;
+        activate(tab);
+      });
       tab.addEventListener('click', () => activate(tab));
       tab.addEventListener('keydown', event => {
         let next;
@@ -40,15 +52,18 @@
     });
   }
 
-  // Decode only during a visitor's contact action so markup has no address to harvest.
+  // Keep an encoded mailto fallback and use the decoded address for native activation.
   const contactAddress = () => atob('Y29udGFjdEBtaXRrb3guY29t');
   document.querySelectorAll('[data-email-compose]').forEach(link => {
+    const encodedHref = link.getAttribute('href');
+    const { search } = new URL(link.href);
     link.addEventListener('click', event => {
-      if (!event.isTrusted) return;
-      event.preventDefault();
-      const subject = link.dataset.emailSubject;
-      const query = subject ? `?subject=${encodeURIComponent(subject)}` : '';
-      window.location.href = `mailto:${contactAddress()}${query}`;
+      if (!event.isTrusted) {
+        event.preventDefault();
+        return;
+      }
+      link.href = `mailto:${contactAddress()}${search}`;
+      setTimeout(() => link.setAttribute('href', encodedHref), 0);
     });
   });
 

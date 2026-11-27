@@ -25,12 +25,12 @@ Open [localhost:8765](http://localhost:8765).
 - **Typography:** self-hosted Barlow Condensed and Instrument Sans in `css/`, with their SIL Open Font Licenses.
 - **Homepage photography:** illustrative hero and sector WebP assets in `img/`.
 - **Brand assets:** editable SVG sources in `img/`, with matching favicon/share PNGs.
-- **Contact:** email and copy actions resolve the masked contact address after activation. No form backend or calendar service is configured.
+- **Contact:** a native email link and copy action use the masked contact address. No form backend or calendar service is configured.
 - **Headers:** `_headers` supplies Cloudflare Pages response headers. Existing legacy Worker configuration is retained.
 
 ## Accessibility and performance
 
-The sector selector supports arrow keys, Home, End, and ordinary tab navigation. Content and manual email instructions are available without JavaScript.
+The sector selector supports mouse, touch, arrow keys, Home, End, and ordinary tab navigation. Sector copy and the email link are available without JavaScript.
 
 The homepage entrance, scroll-linked hero movement, and sector transitions respect reduced motion. The frontend makes no external font, library, or tracking requests.
 
